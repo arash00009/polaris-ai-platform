@@ -50,12 +50,22 @@ ARG CREATED=unknown
 # this one automatically -- fixed here anyway rather than leaving it for whenever that gap is
 # closed. See app/ai_service/Dockerfile's own comment for the full tradeoff (not a
 # PYTHON_BASE_DIGEST re-pin; this sandbox has no registry access to attempt one for real).
+# 2026-12-22: apt, glibc, libzstd1, login.defs/passwd and zlib1g added for the fixable HIGH
+# findings Trivy reported in CI that day. Same trade-off as above: drop them after a re-pin.
 RUN apt-get update \
  && apt-get install --only-upgrade --no-install-recommends -y \
       openssl \
       libssl3t64 \
       openssl-provider-legacy \
       libpcre2-8-0 \
+      apt \
+      libapt-pkg7.0 \
+      libc-bin \
+      libc6 \
+      libzstd1 \
+      login.defs \
+      passwd \
+      zlib1g \
  && rm -rf /var/lib/apt/lists/*
 
 RUN /usr/local/bin/python -m pip uninstall -y pip \

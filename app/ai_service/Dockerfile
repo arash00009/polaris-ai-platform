@@ -69,12 +69,22 @@ ARG CREATED=unknown
 # whatever Debian trixie's security repo has for these four packages at build time. Revisit
 # with a real `make image-pin` next time someone has registry access, and drop this RUN step
 # once a newer PYTHON_BASE_DIGEST bundles the fix on its own.
+# 2026-12-22: apt, glibc, libzstd1, login.defs/passwd and zlib1g added for the fixable HIGH
+# findings Trivy reported in CI that day. Same trade-off as above: drop them after a re-pin.
 RUN apt-get update \
  && apt-get install --only-upgrade --no-install-recommends -y \
       openssl \
       libssl3t64 \
       openssl-provider-legacy \
       libpcre2-8-0 \
+      apt \
+      libapt-pkg7.0 \
+      libc-bin \
+      libc6 \
+      libzstd1 \
+      login.defs \
+      passwd \
+      zlib1g \
  && rm -rf /var/lib/apt/lists/*
 
 # A dedicated, unprivileged user with a fixed numeric id. Kubernetes can only verify
