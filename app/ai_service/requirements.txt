@@ -5,6 +5,7 @@
 # before 2026.10.19; CVE-2026-114603 / ReDoS in opentelemetry-api's tracestate header parsing,
 # fixed in 1.45.1). See docs/troubleshooting.md, Phase 15 session 2, for the real pip-audit
 # output before/after.
+# 2026-12-22: opentelemetry-* bumped again (1.45.2 / 0.66b2) for CVE-2026-126360, ReDoS in traceparent parsing.
 # Phase 9 (Observability) added prometheus-fastapi-instrumentator and the six opentelemetry-*
 # packages below it, and everything each one pulls in transitively. Every pre-existing pin above
 # that line is untouched. opentelemetry-instrumentation-httpx was deliberately left out: the
@@ -24,16 +25,16 @@ h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
 idna==3.20
-opentelemetry-api==1.45.1
-opentelemetry-exporter-otlp-proto-common==1.45.1
-opentelemetry-exporter-otlp-proto-http==1.45.1
-opentelemetry-instrumentation-asgi==0.66b1
-opentelemetry-instrumentation-fastapi==0.66b1
-opentelemetry-instrumentation==0.66b1
-opentelemetry-proto==1.45.1
-opentelemetry-sdk==1.45.1
-opentelemetry-semantic-conventions==0.66b1
-opentelemetry-util-http==0.66b1
+opentelemetry-api==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-exporter-otlp-proto-http==1.45.2
+opentelemetry-instrumentation-asgi==0.66b2
+opentelemetry-instrumentation-fastapi==0.66b2
+opentelemetry-instrumentation==0.66b2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+opentelemetry-util-http==0.66b2
 packaging==26.3
 prometheus-fastapi-instrumentator==8.1.0
 prometheus_client==0.26.0

@@ -628,7 +628,7 @@ Size guide (estimates): **S** ≈ 1 focused session (2–4 h), **M** ≈ 2–3 s
 **Process improvements proposed (small, optional):**
 
 1. **Publish early.** Push to GitHub from Phase 1 with a README that has a phase checklist and an honest "Implemented / Demonstrated / Documented" table. Tag `v0.1-mvp` after Phase 10 + minimal 18/19 so a usable version exists long before Phase 20.
-2. **Grow `docs/component-qa.md` every phase** with the six employer questions (problem solved, why chosen, what if it fails, how to scale, how to secure, how to move to a cloud) for each component introduced. Phase 20 then becomes assembly, not cramming.
+2. **Grow `docs/component-qa.md` every phase** with the six design questions (problem solved, why chosen, what if it fails, how to scale, how to secure, how to move to a cloud) for each component introduced. Phase 20 then becomes assembly, not cramming.
 3. **Break-and-fix log** in `docs/troubleshooting.md`: every real error hit, its cause and fix. Genuine troubleshooting evidence is worth more than a polished happy path.
 
 **What can honestly be claimed, and when**
@@ -696,7 +696,7 @@ polaris-ai-platform/
 │   ├── gitops.md
 │   ├── ai-governance.md
 │   ├── troubleshooting.md
-│   ├── component-qa.md           # six employer questions per component
+│   ├── component-qa.md           # six design questions per component
 │   └── adr/                      # one short file per decision
 ├── app/
 │   ├── ai_service/               # FastAPI app, ModelBackend interface, telemetry

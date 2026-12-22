@@ -200,8 +200,8 @@ cmd_check() {
   local reply
   reply="$(curl -sS -X POST "$url/v1/chat" -H 'content-type: application/json' -H 'x-request-id: image-check-1' \
     -d "{\"tenant_id\":\"demo\",\"prompt\":\"$prompt\"}" 2>/dev/null || true)"
-  if jq -e 'keys == ["latency_ms","model","request_id","response"] and .request_id == "image-check-1"' <<<"$reply" >/dev/null 2>&1; then
-    check_ok "POST /v1/chat returns exactly response, model, request_id, latency_ms"
+  if jq -e 'keys == ["config_version","deployment_version","latency_ms","model","model_version","prompt_version","request_id","response"] and .request_id == "image-check-1"' <<<"$reply" >/dev/null 2>&1; then
+    check_ok "POST /v1/chat returns exactly the documented fields"
   else
     check_bad "POST /v1/chat returned an unexpected body: $reply"
   fi
