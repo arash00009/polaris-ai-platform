@@ -1,6 +1,6 @@
 # Component Q&A
 
-The six questions an interviewer asks about any component, answered once, honestly, as each component is built. Phase 20 assembles the demonstration from this file instead of cramming.
+Six design questions, answered for each component as it is built. Phase 20 assembles the demonstration from this file.
 
 The answers separate what was **built and tested here** from what is **known but not done here**. Where something has not been tried, it says so.
 

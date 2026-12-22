@@ -4,6 +4,8 @@ A locally runnable, production-inspired platform for **delivering, serving, rout
 
 > **Honest scope.** This is a single-developer, local platform designed to mirror production *concepts* (GitOps, progressive delivery, OpenTelemetry, model serving, tenant-aware routing, cost attribution, supply-chain security). It has not been operated at production scale or on GPUs. Every component is labelled **Implemented**, **Demonstrated** or **Documented** so nothing is overclaimed. See [docs/architecture.md](docs/architecture.md).
 
+> **AI assistance.** Built with an AI assistant (Claude) as support. I review the changes and run and verify them on my own machine.
+
 ## Thesis
 
 An AI workload is an ordinary distributed service with three extra properties: its output quality is non-deterministic, its cost scales with tokens, and its runtime (the model server) is heavy and stateful. The platform's job is to make those three properties *visible, controllable and safe to change*.
@@ -119,7 +121,7 @@ Phase 8 (ADR-08, ADR-26) splits deployment configuration out of this repository 
     ├── architecture.md      # design, diagrams, technology choices, roadmap
     ├── deployment.md        # how to reproduce the local environment
     ├── troubleshooting.md   # real errors and fixes, added as they are encountered
-    ├── component-qa.md      # the six employer questions for every component
+    ├── component-qa.md      # six design questions answered for every component
     ├── security/image-scan.md  # image scan results and accepted findings
     └── adr/README.md        # architecture decision records
 ```
