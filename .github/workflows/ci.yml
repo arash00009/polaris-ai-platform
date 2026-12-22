@@ -156,6 +156,9 @@ jobs:
 
       - name: helm lint (structure check, all three values files)
         run: make helm-lint
+      # The chart renders a Rollout and an AnalysisTemplate (Phase 18), so their CRDs must exist first.
+      - name: Install the Argo Rollouts controller
+        run: make rollout-install
       # Only polaris-dev is deployed and smoke-tested here — docs/architecture.md's roadmap calls
       # for "ephemeral-cluster deploy validation", not a full three-environment run on every push.
       # staging/prod get the same chart and the same templates; what CI proves is "this chart
