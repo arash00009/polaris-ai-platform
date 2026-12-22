@@ -33,8 +33,8 @@ trace propagation; tenant-attributed cost telemetry plus an OpenCost install for
 and finally three real tenant tiers with their own configured limits, not just a flat default.
 
 **Hardening and lifecycle (15–17).** Supply-chain security — Sealed Secrets and a default-deny egress
-NetworkPolicy confirmed on the real cluster, keyless Cosign image signing and a Kyverno admission policy written
-and shellchecked but still awaiting a real GitHub Actions run to confirm end to end; a Git-based AI-governance
+NetworkPolicy confirmed on the real cluster, keyless Cosign image signing and a Kyverno admission policy, both
+confirmed with a real signature from GitHub Actions; a Git-based AI-governance
 manifest exposing declared vs. actual model/prompt/deployment/config versions on every response; and a custom
 evaluation harness scoring a golden dataset against the live service, pushed to Prometheus via a Pushgateway.
 
@@ -82,10 +82,9 @@ Not everything is finished, and this project's own discipline is to say so plain
 
 - **Phase 1** (local dev platform) is still *in progress* — the cluster and smoke test are verified, but a
   final re-run of `make doctor`/`make test`/`make smoke` after the latest fixes is still pending.
-- **Phase 15** (security/supply chain) is *in progress* — Sealed Secrets and the egress NetworkPolicy are
-  confirmed for real; Cosign signing and the Kyverno admission policy are written and shellchecked but not yet
-  confirmed, since that needs a real GitHub Actions OIDC run, and no environment has ever actually deployed a
-  GHCR-pulled (vs. local-registry) image for the policy to enforce against.
+- **Phase 15** (security/supply chain): Sealed Secrets, the egress NetworkPolicy, Cosign signing and the Kyverno
+  admission policy are all confirmed (see `docs/security/admission-policy.md`), but no environment has ever
+  deployed a GHCR-pulled (vs. local-registry) image for the policy to enforce against.
 - **Phase 18**'s own status line still reads "not yet confirmed: the canary itself actually promoting or rolling
   back" — but Phase 19's own real runs (Scenario 1's `canary-demo-bad`/`-promote` cycle, and Scenario 3's
   revert-then-promote cycle) have since confirmed exactly that, for real, on Darya. Phase 18's README row and

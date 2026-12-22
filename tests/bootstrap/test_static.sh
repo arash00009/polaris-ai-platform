@@ -624,7 +624,7 @@ if [[ -f "$WF" ]]; then
 fi
 
 # 59. README.md: Phase 8's status row is no longer "Planned"
-if grep -E '^\| 8 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 8 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 8 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 8 status row still says Planned (or the row is missing/reworded)"
@@ -820,7 +820,7 @@ for pkg in prometheus-fastapi-instrumentator opentelemetry-api opentelemetry-sdk
 done
 
 # 74. README.md: Phase 9's status row is no longer "Planned"
-if grep -E '^\| 9 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 9 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 9 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 9 status row still says Planned (or the row is missing/reworded)"
@@ -848,7 +848,7 @@ else
 fi
 
 # 77. README.md: Phase 10's status row is no longer "Planned"
-if grep -E '^\| 10 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 10 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 10 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 10 status row still says Planned (or the row is missing/reworded)"
@@ -1020,7 +1020,7 @@ for env in staging prod; do
 done
 
 # 91. README.md: Phase 11's status row is no longer "Planned"
-if grep -E '^\| 11 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 11 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 11 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 11 status row still says Planned (or the row is missing/reworded)"
@@ -1215,7 +1215,7 @@ fi
 
 # 105. README.md / ADR / troubleshooting / component-qa / docs/gateway.md all gained a Phase 12
 # section -- same pattern as checks 91-94 for Phase 11
-if grep -E '^\| 12 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 12 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 12 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 12 status row still says Planned (or the row is missing/reworded)"
@@ -1337,7 +1337,7 @@ fi
 
 # 112. README.md / ADR / troubleshooting / component-qa / docs/finops.md all gained a Phase 13
 # section -- same pattern as checks 91-94/105 for Phases 11/12
-if grep -E '^\| 13 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 13 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 13 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 13 status row still says Planned (or the row is missing/reworded)"
@@ -1455,7 +1455,7 @@ fi
 # now checks it too, same as every other phase at this point in the file's own history. Leaving
 # the old comment's reasoning in place above this update, rather than deleting it, is deliberate
 # -- it is still correct about why the check was absent earlier, just no longer about today.
-if grep -E '^\| 14 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 14 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 14 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 14 status row still says Planned (or the row is missing/reworded)"
@@ -1608,7 +1608,7 @@ done
 # is deliberately NOT checked here yet, same reasoning check 119's own comment gives for why it
 # was once absent for Phase 14: this phase has not yet had its first real target-machine run, so
 # there is nothing real to put there yet.
-if grep -E '^\| 15 \|' README.md | grep -qv 'Planned'; then
+if grep -E '^\| 15 \|' docs/status.md | grep -qv 'Planned'; then
   ok "README.md Phase 15 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 15 status row still says Planned (or the row is missing/reworded)"
@@ -1732,7 +1732,7 @@ if [[ -f docs/security/image-signing.md && -f docs/security/admission-policy.md 
 else
   bad "docs/security/ is missing image-signing.md or admission-policy.md"
 fi
-if grep -E '^\| 15 \|' README.md | grep -qi 'session 2'; then
+if grep -E '^\| 15 \|' docs/status.md | grep -qi 'session 2'; then
   ok "README.md's Phase 15 status row mentions session 2"
 else
   bad "README.md's Phase 15 status row does not mention session 2"
@@ -1804,7 +1804,7 @@ if grep -qi 'phase 16' docs/component-qa.md 2>/dev/null; then
 else
   bad "docs/component-qa.md is missing a Phase 16 section"
 fi
-if grep -E '^\| 16' README.md | grep -qvi 'planned'; then
+if grep -E '^\| 16' docs/status.md | grep -qvi 'planned'; then
   ok "README.md's Phase 16 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 16 status row still says Planned (or the row is missing/reworded)"
@@ -1927,7 +1927,7 @@ if grep -qi 'phase 17' docs/component-qa.md 2>/dev/null; then
 else
   bad "docs/component-qa.md is missing a Phase 17 section"
 fi
-if grep -E '^\| 17' README.md | grep -qvi 'planned'; then
+if grep -E '^\| 17' docs/status.md | grep -qvi 'planned'; then
   ok "README.md's Phase 17 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 17 status row still says Planned (or the row is missing/reworded)"
@@ -2097,7 +2097,7 @@ if grep -qi 'phase 18' docs/component-qa.md 2>/dev/null; then
 else
   bad "docs/component-qa.md is missing a Phase 18 section"
 fi
-if grep -E '^\| 18 ' README.md | grep -qvi 'planned'; then
+if grep -E '^\| 18 ' docs/status.md | grep -qvi 'planned'; then
   ok "README.md's Phase 18 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 18 status row still says Planned (or the row is missing/reworded)"
@@ -2179,7 +2179,7 @@ if grep -qi 'phase 19' docs/component-qa.md 2>/dev/null; then
 else
   bad "docs/component-qa.md is missing a Phase 19 section"
 fi
-if grep -E '^\| 19' README.md | grep -qvi 'planned'; then
+if grep -E '^\| 19' docs/status.md | grep -qvi 'planned'; then
   ok "README.md's Phase 19-20 status row has moved on from 'Planned'"
 else
   bad "README.md's Phase 19-20 status row still says Planned (or the row is missing/reworded)"

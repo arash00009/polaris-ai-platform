@@ -1,6 +1,6 @@
 # Polaris AI Platform — Architecture
 
-> **Status:** living design document. It started as the Phase 0 design (no implementation code) and is updated as each phase lands; the README shows which phases are done.
+> **Status:** living design document. It started as the Phase 0 design (no implementation code) and is updated as each phase lands; [status.md](status.md) shows which phases are done.
 > **Audience:** the builder, an AI coding assistant used for implementation, and engineers or hiring managers reviewing the project.
 > **Labelling rule:** every component in this document is tagged **LOCAL** (runs on a developer workstation), **DEMO** (a scripted, seeded subset used in the 10–15 minute demonstration) or **PROD-EQUIVALENT** (what an enterprise would run). Nothing here claims that a local setup equals enterprise production.
 

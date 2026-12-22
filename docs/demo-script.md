@@ -20,7 +20,7 @@ observability and platform engineering skills — Kubernetes, GitOps, progressiv
 injection, all running on my own machine, no GPU, no paid cloud. Everything you'll see in the next few minutes
 is real: real cluster, real Prometheus alerts, real git commits. Nothing is simulated for this recording."
 
-**Show:** `README.md`'s phase table scrolling briefly, then `docs/capstone.md`.
+**Show:** `docs/status.md`'s phase table scrolling briefly, then `docs/capstone.md`.
 
 ## 2. The platform, healthy (1–2 min)
 
