@@ -373,13 +373,16 @@ fi
 # the forbidden pattern below in that same commit, not loosened casually: everything else
 # (GitOps/Argo/canary) remains exactly as out-of-scope for this single-repo CI file as it always
 # was, and still fails this check if it ever shows up here.
+# 2026-12-22: second deliberate exception, and only for one step. Since Phase 18 the chart renders
+# Rollout/AnalysisTemplate objects, so the ephemeral cluster needs their CRDs before the deploy.
+# The step name and `make rollout-install` are allowed; canary logic in CI is still out of scope.
 if [[ -f "$WF" ]]; then
   for job in lint-and-test secrets-scan deps-audit workflow-lint build-scan-deploy publish; do
     if grep -qE "^  ${job}:" "$WF"; then ok "$WF defines job: $job"; else bad "$WF is missing job: $job"; fi
   done
   # Comment lines may legitimately explain what is deliberately NOT here (see the file header);
   # only real content (job/step definitions) counts as scope creep.
-  out_of_scope="$(grep -vE '^\s*#' "$WF" | grep -inE 'argo-?cd|argo ?rollouts|gitops|sealed-?secret' || true)"
+  out_of_scope="$(grep -vE '^\s*#' "$WF" | grep -vE '^      - name: Install the Argo Rollouts controller$' | grep -inE 'argo-?cd|argo ?rollouts|gitops|sealed-?secret' || true)"
   if [[ -z "$out_of_scope" ]]; then
     ok "$WF stays inside Phase 6+15's scope (no GitOps/Argo/canary references)"
   else
